@@ -1,0 +1,87 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100 min-h-screen flex flex-col"
+  >
+    <!-- Main Container: Centered Layout for Phone -->
+    <div
+      class="relative flex-1 flex flex-col w-full max-w-md mx-auto bg-white dark:bg-background-dark min-h-screen overflow-hidden shadow-2xl"
+    >
+      <!-- Top Bar (Minimal) -->
+      <div class="flex items-center justify-center p-4 pt-6 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl"
+            >local_shipping</span
+          >
+          <h2
+            class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight"
+          >
+            Delivery Go!
+          </h2>
+        </div>
+      </div>
+      <!-- Hero Image / Illustration Area -->
+      <div class="flex-1 flex items-center justify-center px-6 py-8">
+        <div
+          class="w-full aspect-square max-h-[320px] rounded-2xl bg-gradient-to-tr from-primary/10 to-primary/5 flex items-center justify-center overflow-hidden relative"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center opacity-90 mix-blend-multiply"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1620455005080-8a43552960b7?q=80&w=1000&auto=format&fit=crop');
+            "
+          ></div>
+          <div
+            class="relative z-10 p-8 bg-white/80 dark:bg-black/60 backdrop-blur-sm rounded-full shadow-lg"
+          >
+            <span class="material-symbols-outlined text-6xl text-primary"
+              >storefront</span
+            >
+          </div>
+        </div>
+      </div>
+      <!-- Content Area -->
+      <div class="flex flex-col items-center px-6 w-full">
+        <h1
+          class="text-slate-900 dark:text-slate-100 tracking-tight text-[32px] font-black leading-tight text-center mb-4"
+        >
+          Bienvenido a <br /><span class="text-primary">Delivery Go!</span>
+        </h1>
+        <p
+          class="text-slate-600 dark:text-slate-400 text-base font-medium leading-relaxed text-center max-w-[320px] mb-10"
+        >
+          Coordina tus pedidos y gestiona entregas de manera profesional. Tu
+          negocio requiere validación administrativa para comenzar a operar.
+        </p>
+        <!-- Primary Action -->
+        <div class="w-full flex justify-center mb-4">
+          <button
+            [routerLink]="['/registration-requirements']"
+            class="flex w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary hover:bg-red-700 active:bg-red-800 transition-colors text-white text-lg font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 group"
+          >
+            <span class="truncate mr-2">Comenzar registro</span>
+            <span
+              class="material-symbols-outlined group-hover:translate-x-1 transition-transform text-xl"
+              >arrow_forward</span
+            >
+          </button>
+        </div>
+        <!-- Secondary Action -->
+        <div class="w-full flex justify-center">
+          <button
+            [routerLink]="['/login']"
+            class="flex w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-transparent hover:bg-slate-100 dark:hover:bg-white/5 text-slate-900 dark:text-slate-200 text-sm font-bold leading-normal tracking-wide transition-colors"
+          >
+            <span class="truncate">Ya tengo cuenta</span>
+          </button>
+        </div>
+        <!-- Terms / Disclaimer Footer -->
+        <p
+          class="text-xs text-slate-400 dark:text-slate-600 text-center mt-8 px-4"
+        >
+          Al continuar, aceptas nuestros Términos de Servicio y Política de
+          Privacidad.
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

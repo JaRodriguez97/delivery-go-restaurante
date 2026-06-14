@@ -1,0 +1,215 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-surface-light dark:bg-background-dark min-h-screen flex flex-col items-center justify-start font-display antialiased text-text-main dark:text-text-main-dark"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full max-w-md flex-col bg-surface-light dark:bg-background-dark mx-auto shadow-2xl overflow-y-auto pb-20"
+    >
+      <div
+        class="sticky top-0 z-20 bg-surface-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 px-4 py-3 flex items-center justify-between"
+      >
+        <button
+          [routerLink]="['/orders-dashboard']"
+          class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        >
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h1 class="text-lg font-bold text-text-main dark:text-text-main-dark">
+          {{ formatOrderCode(order?.id) }}
+        </h1>
+        <button
+          class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-primary"
+        >
+          <span class="material-symbols-outlined text-2xl">help</span>
+        </button>
+      </div>
+
+      @if (loading) {
+      <div class="p-6">
+        <div
+          class="bg-white dark:bg-surface-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800"
+        >
+          <p class="text-sm text-text-muted dark:text-text-muted-dark">
+            Cargando detalles reales de la orden...
+          </p>
+        </div>
+      </div>
+      } @else if (errorMessage) {
+      <div class="p-6">
+        <div
+          class="bg-white dark:bg-surface-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800"
+        >
+          <p class="text-sm text-red-600 font-semibold">{{ errorMessage }}</p>
+        </div>
+      </div>
+      } @else if (order) {
+      <div class="flex flex-col p-5 gap-6">
+        <div
+          class="bg-white dark:bg-surface-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800"
+        >
+          <div class="flex justify-between items-start mb-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="h-12 w-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center"
+              >
+                <span
+                  class="material-symbols-outlined text-gray-500 dark:text-gray-300"
+                  >person</span
+                >
+              </div>
+              <div>
+                <h2 class="font-bold text-lg leading-tight">
+                  {{ order.customer?.name || 'Cliente' }}
+                </h2>
+                <span class="text-sm text-text-muted dark:text-text-muted-dark"
+                  >{{ formatCustomerEmail(order.customer?.email) }}</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col items-end">
+              <span
+                class="text-xs text-text-muted font-medium uppercase tracking-wider"
+                >Estado</span
+              >
+              <span class="text-sm font-bold text-primary"
+                >{{ order.status || 'N/A' }}</span
+              >
+            </div>
+          </div>
+          <div class="border-t border-gray-100 dark:border-gray-700 pt-4 mt-2">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5"
+                >location_on</span
+              >
+              <div>
+                <p
+                  class="font-medium text-sm text-text-main dark:text-text-main-dark"
+                >
+                  {{ order.customerAddress || 'Dirección no disponible' }}
+                </p>
+                <p
+                  class="text-sm text-text-muted dark:text-text-muted-dark mt-0.5"
+                >
+                  Método de pago: {{ order.paymentMethod || 'No especificado' }}
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 mt-3 ml-1">
+              <span class="material-symbols-outlined text-gray-400 text-xl"
+                >schedule</span
+              >
+              <p class="text-sm text-text-muted dark:text-text-muted-dark">
+                Creado: {{ formatDate(order.createdAt) }}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-surface-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800"
+        >
+          <h3 class="font-bold text-base mb-3">Cobro del servicio</h3>
+          <div class="pt-2 flex justify-between items-center">
+            <span
+              class="font-semibold text-text-muted dark:text-text-muted-dark"
+              >Km recorridos</span
+            >
+            <span class="font-segoe text-lg">{{ deliveryDistanceKm }} km</span>
+          </div>
+          <div
+            class="border-t border-dashed border-gray-200 dark:border-gray-700 mt-3 pt-3 flex justify-between items-center"
+          >
+            <span
+              class="font-semibold text-text-muted dark:text-text-muted-dark"
+              >Cobro repartidor</span
+            >
+            <span class="font-segoe text-lg"
+              >{{ formatMoney(order.deliveryFee) }}</span
+            >
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold text-lg mb-4 px-1">Estado del pedido</h3>
+          <div class="relative pl-2">
+            @for (stage of timelineStages; track stage.key) {
+            <div class="relative flex gap-4">
+              @if (!$last) {
+              <div
+                class="absolute left-[11px] top-8 bottom-0 w-0.5"
+                [class.bg-green-600]="getStageState($index) === 'completed'"
+                [class.bg-gray-200]="getStageState($index) !== 'completed'"
+                [class.dark:bg-gray-700]="getStageState($index) !== 'completed'"
+              ></div>
+              } @if (getStageState($index) === 'completed') {
+              <div
+                class="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-600 shadow ring-2 ring-white dark:ring-surface-dark"
+              >
+                <span
+                  class="material-symbols-outlined text-white text-sm font-bold"
+                  >check</span
+                >
+              </div>
+              } @else if (getStageState($index) === 'current') {
+              <div
+                class="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary ring-4 ring-primary/20 dark:ring-primary/20"
+              >
+                <div class="h-2.5 w-2.5 rounded-full bg-white"></div>
+              </div>
+              } @else {
+              <div
+                class="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 ring-2 ring-white dark:ring-surface-dark"
+              >
+                <span class="material-symbols-outlined text-gray-400 text-sm"
+                  >{{ stage.icon }}</span
+                >
+              </div>
+              }
+
+              <div class="flex flex-col">
+                <span
+                  class="text-sm font-bold"
+                  [class.text-primary]="getStageState($index) === 'current'"
+                  [class.text-text-main]="getStageState($index) !== 'current'"
+                  [class.dark:text-text-main-dark]="getStageState($index) !== 'current'"
+                  [class.opacity-60]="getStageState($index) === 'pending'"
+                  >{{ stage.label }}</span
+                >
+                <span class="text-xs text-text-muted dark:text-text-muted-dark"
+                  >{{ getStatusTimestamp(stage.statuses) || stage.description
+                  }}</span
+                >
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      } @if (order && canStartPreparing) {
+      <div
+        class="fixed bottom-0 w-full max-w-md bg-surface-light dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 p-4 shadow-lg z-30"
+      >
+        <button
+          (click)="startPreparing()"
+          [disabled]="actionLoading"
+          class="w-full flex items-center justify-between px-6 py-4 bg-primary hover:bg-primary-dark active:bg-primary-dark transition-all rounded-xl shadow-lg shadow-primary/30 group disabled:opacity-60"
+        >
+          <span class="flex flex-col items-start">
+            <span class="text-white text-xs font-medium opacity-90"
+              >Siguiente paso</span
+            >
+            <span class="text-white text-lg font-bold">
+              {{ actionLoading ? 'Actualizando...' : 'Iniciar preparación' }}
+            </span>
+          </span>
+          <div
+            class="h-10 w-10 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 transition-colors"
+          >
+            <span class="material-symbols-outlined text-white"
+              >arrow_forward</span
+            >
+          </div>
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+</ion-content>

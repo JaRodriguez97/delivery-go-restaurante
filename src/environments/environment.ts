@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  apiUrl: 'https://7gjtn29n-3000.use2.devtunnels.ms/api',
+  // apiUrl: 'http://localhost:3000/api',
 };
 
 /*

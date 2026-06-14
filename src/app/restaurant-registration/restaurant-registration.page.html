@@ -1,0 +1,381 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-white dark:bg-[#2c1a19] shadow-2xl"
+    >
+      <!-- Top App Bar -->
+      <div
+        class="flex items-center bg-white dark:bg-[#2c1a19] p-4 pb-2 sticky top-0 z-10 border-b border-gray-100 dark:border-gray-800"
+      >
+        <button
+          [routerLink]="['/registration-requirements']"
+          aria-label="Volver"
+          class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-center hover:bg-slate-50 dark:hover:bg-white/5 rounded-full transition-colors"
+        >
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h2
+          class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12"
+        >
+          Registro del Restaurante
+        </h2>
+      </div>
+      <form
+        class="flex-1 overflow-y-auto"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+      >
+        <!-- Section 1: Owner Data -->
+        <div class="pt-6">
+          <h3
+            class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 flex items-center gap-2"
+          >
+            <span
+              class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs"
+              >1</span
+            >
+            Datos del Propietario
+          </h3>
+          <div class="flex flex-col gap-4 px-4 py-3">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Nombre Completo
+              </p>
+              <input
+                type="text"
+                placeholder="Ej. Juan Camilo Pérez"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="ownerName"
+              />
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Teléfono
+              </p>
+              <div class="flex">
+                <span
+                  class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 dark:border-gray-700 bg-slate-50 dark:bg-[#3a2423] text-slate-500 dark:text-slate-400 text-sm font-semibold"
+                  >+57</span
+                >
+                <input
+                  type="tel"
+                  placeholder="300 000 0000"
+                  class="form-input flex w-full rounded-r-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                  formControlName="phone"
+                />
+              </div>
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Correo Electrónico
+              </p>
+              <input
+                type="email"
+                placeholder="nombre@ejemplo.com"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="email"
+              />
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Contraseña
+              </p>
+              <div class="relative flex w-full items-center">
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 pr-12 text-base font-normal leading-normal transition-shadow"
+                  formControlName="password"
+                />
+                <button
+                  type="button"
+                  class="absolute right-0 top-0 h-full px-3 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >visibility_off</span
+                  >
+                </button>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="h-px bg-gray-100 dark:bg-gray-800 mx-4 my-2"></div>
+        <!-- Section 2: Restaurant Data -->
+        <div class="pt-4">
+          <h3
+            class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 flex items-center gap-2"
+          >
+            <span
+              class="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs"
+              >2</span
+            >
+            Datos del Restaurante
+          </h3>
+          <div class="flex flex-col gap-4 px-4 py-3">
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Nombre Comercial
+              </p>
+              <input
+                type="text"
+                placeholder="Ej. Sabor Caleño"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="restaurantName"
+              />
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Dirección del Local
+              </p>
+              <div class="relative">
+                <input
+                  type="text"
+                  placeholder="Calle 5 # 10-32"
+                  class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 pr-10 text-base font-normal leading-normal transition-shadow"
+                  formControlName="address"
+                />
+                <span
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >location_on</span
+                  >
+                </span>
+              </div>
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Barrio
+              </p>
+              <input
+                type="text"
+                placeholder="Ej. San Antonio"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="neighborhood"
+              />
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Horario de Atención
+              </p>
+              <input
+                type="text"
+                placeholder="Ej. Lun-Dom 9:00 AM - 10:00 PM"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="description"
+              />
+            </label>
+            <label class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                NIT o Registro Mercantil
+              </p>
+              <input
+                type="text"
+                placeholder="Ej. 900123456-7"
+                class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                formControlName="licenseNumber"
+              />
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col w-full">
+                <p
+                  class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+                >
+                  Tiempo de Preparación (min)
+                </p>
+                <input
+                  type="number"
+                  min="1"
+                  class="form-input flex w-full rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-white dark:bg-[#3a2423] h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-4 text-base font-normal leading-normal transition-shadow"
+                  formControlName="prepTimeMinutes"
+                />
+              </label>
+            </div>
+            <div class="flex flex-col w-full">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Tipo de Cocina
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  (click)="toggleCuisine('Mediterránea')"
+                  class="px-3 py-2 rounded-full border text-xs font-semibold transition-colors"
+                  [ngClass]="
+                    isCuisineSelected('Mediterránea')
+                      ? 'border-primary text-primary bg-primary/10'
+                      : 'border-gray-300 dark:border-gray-700 text-slate-600 dark:text-slate-300'
+                  "
+                >
+                  Mediterránea
+                </button>
+                <button
+                  type="button"
+                  (click)="toggleCuisine('Asiática')"
+                  class="px-3 py-2 rounded-full border text-xs font-semibold transition-colors"
+                  [ngClass]="
+                    isCuisineSelected('Asiática')
+                      ? 'border-primary text-primary bg-primary/10'
+                      : 'border-gray-300 dark:border-gray-700 text-slate-600 dark:text-slate-300'
+                  "
+                >
+                  Asiática
+                </button>
+                <button
+                  type="button"
+                  (click)="toggleCuisine('Rápida')"
+                  class="px-3 py-2 rounded-full border text-xs font-semibold transition-colors"
+                  [ngClass]="
+                    isCuisineSelected('Rápida')
+                      ? 'border-primary text-primary bg-primary/10'
+                      : 'border-gray-300 dark:border-gray-700 text-slate-600 dark:text-slate-300'
+                  "
+                >
+                  Rápida
+                </button>
+                <button
+                  type="button"
+                  (click)="toggleCuisine('Vegana')"
+                  class="px-3 py-2 rounded-full border text-xs font-semibold transition-colors"
+                  [ngClass]="
+                    isCuisineSelected('Vegana')
+                      ? 'border-primary text-primary bg-primary/10'
+                      : 'border-gray-300 dark:border-gray-700 text-slate-600 dark:text-slate-300'
+                  "
+                >
+                  Vegana
+                </button>
+              </div>
+            </div>
+            <!-- Upload Business License -->
+            <div class="mt-2">
+              <p
+                class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-normal pb-2"
+              >
+                Licencia de Funcionamiento (Opcional)
+              </p>
+              <div class="flex items-center justify-center w-full">
+                <label
+                  class="flex flex-col items-center justify-center w-full h-32 border-2 border-primary/20 border-dashed rounded-xl cursor-pointer bg-primary/5 dark:bg-primary/5 hover:bg-primary/10 dark:hover:bg-primary/10 transition-colors"
+                  for="dropzone-file"
+                >
+                  <div
+                    class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4"
+                  >
+                    <span
+                      class="material-symbols-outlined text-primary mb-2 text-3xl"
+                      >cloud_upload</span
+                    >
+                    <p
+                      class="mb-1 text-sm text-slate-600 dark:text-slate-300 font-semibold"
+                    >
+                      Subir documento (PDF o Imagen)
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Máx. 5MB
+                    </p>
+                  </div>
+                  <input
+                    id="dropzone-file"
+                    type="file"
+                    accept=".pdf,image/*"
+                    class="hidden"
+                    (change)="onLicenseSelected($event)"
+                  />
+                </label>
+              </div>
+              @if (!selectedLicenseFileName) {
+              <p class="mt-2 text-xs text-slate-500 font-medium">
+                Puedes continuar sin adjuntar archivo por ahora.
+              </p>
+              }
+              @if (selectedLicenseFileName) {
+              <div
+                class="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3"
+              >
+                <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Archivo seleccionado:
+                </p>
+                <p
+                  class="text-sm font-medium text-primary break-all mt-1"
+                >
+                  {{ selectedLicenseFileName }}
+                </p>
+
+                @if (selectedLicensePreviewUrl) {
+                <img
+                  [src]="selectedLicensePreviewUrl"
+                  alt="Vista previa de licencia"
+                  class="mt-3 w-full max-h-56 object-contain rounded-lg border border-gray-200 dark:border-gray-700 bg-white"
+                />
+                } @else if (selectedLicenseIsPdf) {
+                <div
+                  class="mt-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white p-4 text-sm text-slate-600 dark:text-slate-300"
+                >
+                  Se selecciono un Archivo correctamente.
+                </div>
+                }
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+        <!-- Footer Actions -->
+        <div class="p-4 mt-4 bg-white dark:bg-[#2c1a19]">
+          <button
+            type="submit"
+            [disabled]="!canSubmit"
+            class="flex w-full items-center justify-center rounded-full h-14 px-6 text-base font-bold text-white transition-all"
+            [class.bg-primary]="canSubmit"
+            [class.shadow-lg]="canSubmit"
+            [class.shadow-primary/30]="canSubmit"
+            [class.active:scale-[0.98]]="canSubmit"
+            [class.hover:bg-red-700]="canSubmit"
+            [class.bg-gray-300]="!canSubmit"
+            [class.cursor-not-allowed]="!canSubmit"
+          >
+            Enviar solicitud
+          </button>
+          @if (errorMessage) {
+          <p class="text-center text-sm text-red-600 font-semibold mt-3">
+            {{ errorMessage }}
+          </p>
+          }
+          <p
+            class="text-center text-xs text-slate-500 dark:text-slate-400 mt-4 px-4 leading-relaxed"
+          >
+            La solicitud será revisada manualmente por nuestro equipo antes de
+            activar la cuenta y habilitar el panel de administración.
+          </p>
+          <a
+            routerLink="/login"
+            class="block text-center text-sm font-semibold text-primary mt-3"
+          >
+            Ya tengo una cuenta
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,139 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-white min-h-screen flex flex-col items-center justify-center font-display antialiased text-text-main"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full max-w-md flex-col bg-white mx-auto overflow-hidden"
+    >
+      <div
+        class="absolute top-[-10%] right-[-10%] w-[300px] h-[300px] bg-primary/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-[-5%] left-[-5%] w-[200px] h-[200px] bg-gray-100 rounded-full blur-3xl pointer-events-none"
+      ></div>
+      <div class="flex items-center p-6 w-full z-10 justify-center mt-8">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl"
+            >local_shipping</span
+          >
+          <h1 class="text-xl font-bold tracking-tight text-black">
+            Delivery Go!
+          </h1>
+        </div>
+      </div>
+      <div
+        class="flex flex-1 flex-col items-center justify-center px-6 w-full z-10 mb-10"
+      >
+        <div class="glass-panel w-full rounded-2xl p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-1 text-center mb-2">
+            <h2 class="text-3xl text-black font-segoe-black tracking-tight">
+              Iniciar sesión
+            </h2>
+            <p class="text-text-muted text-sm font-medium">
+              Accede para gestionar tus pedidos
+            </p>
+          </div>
+          <form
+            class="flex flex-col gap-4 w-full"
+            [formGroup]="form"
+            (ngSubmit)="submit()"
+          >
+            <div class="space-y-1.5">
+              <label
+                class="text-xs font-bold text-gray-700 uppercase tracking-wider ml-1"
+                for="identity"
+                >Email o Teléfono</label
+              >
+              <div class="relative group">
+                <div
+                  class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                >
+                  <span
+                    class="material-symbols-outlined text-gray-400 text-[20px] group-focus-within:text-primary transition-colors"
+                    >person</span
+                  >
+                </div>
+                <input
+                  id="identity"
+                  type="text"
+                  placeholder="ejemplo@restaurante.com"
+                  class="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-primary focus:ring-1 focus:ring-primary bg-white shadow-sm transition-all"
+                  formControlName="email"
+                />
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label
+                class="text-xs font-bold text-gray-700 uppercase tracking-wider ml-1"
+                for="password"
+                >Contraseña</label
+              >
+              <div class="relative group">
+                <div
+                  class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                >
+                  <span
+                    class="material-symbols-outlined text-gray-400 text-[20px] group-focus-within:text-primary transition-colors"
+                    >lock</span
+                  >
+                </div>
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  class="block w-full pl-10 pr-10 py-3 border border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-primary focus:ring-1 focus:ring-primary bg-white shadow-sm transition-all"
+                  formControlName="password"
+                />
+                <button
+                  type="button"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >visibility</span
+                  >
+                </button>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="mt-4 w-full flex items-center justify-center bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-4 rounded-subtle shadow-md shadow-primary/20 transition-all active:scale-[0.98]"
+            >
+              Ingresar
+            </button>
+            @if (errorMessage) {
+            <p class="text-sm text-red-600 font-semibold">{{ errorMessage }}</p>
+            }
+          </form>
+          <div class="flex flex-col gap-4 items-center mt-2">
+            <button
+              type="button"
+              (click)="goToRegistration()"
+              class="text-sm font-semibold text-primary hover:underline transition-colors decoration-2 underline-offset-4"
+            >
+              Nuevo restaurante? Registrate aqui
+            </button>
+            <button
+              [routerLink]="['/otp-verification']"
+              class="text-sm font-semibold text-black hover:text-primary hover:underline transition-colors decoration-2 underline-offset-4"
+            >
+              Iniciar con código OTP
+            </button>
+            <a
+              href="#"
+              class="text-sm text-black hover:text-gray-600 transition-colors"
+            >
+              Olvidé mi contraseña
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center px-6">
+        <p class="text-xs text-gray-400">
+          Al ingresar, aceptas los <a class="underline" href="#">Términos</a> y
+          <a class="underline" href="#">Privacidad</a> de Delivery Go!
+        </p>
+      </div>
+      <div class="h-4 w-full bg-transparent"></div>
+    </div>
+  </div>
+</ion-content>

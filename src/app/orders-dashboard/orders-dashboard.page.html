@@ -1,0 +1,242 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-gray-100 dark:bg-background-dark min-h-screen flex flex-col items-center justify-center font-display antialiased text-text-main dark:text-text-main-dark"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark mx-auto shadow-2xl"
+    >
+      <div
+        class="sticky top-0 z-20 bg-surface-light dark:bg-surface-dark px-6 py-4 flex items-center justify-between border-b border-gray-100 dark:border-gray-800"
+      >
+        <div class="flex flex-col">
+          <span
+            class="text-xs font-semibold text-text-muted dark:text-text-muted-dark uppercase tracking-wider"
+            >Dashboard</span
+          >
+          <h1
+            class="text-2xl font-segoe font-black text-text-main dark:text-text-main-dark"
+          >
+            Delivery Go!
+          </h1>
+        </div>
+        <button
+          class="p-2 rounded-full bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-text-muted dark:text-text-muted-dark transition-colors relative"
+        >
+          <span
+            class="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary animate-pulse"
+          ></span>
+          <span class="material-symbols-outlined">support_agent</span>
+        </button>
+      </div>
+      <main class="flex-1 overflow-y-auto hide-scrollbar pb-24 px-6 pt-6">
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2
+              class="text-xl font-segoe font-black text-text-main dark:text-text-main-dark flex items-center gap-2"
+            >
+              Pendientes
+              <span
+                class="bg-primary text-white text-xs font-bold px-2 py-0.5 rounded-full font-display"
+                >{{ pendingOrders.length }}</span
+              >
+            </h2>
+          </div>
+          @if (!pendingOrders.length) {
+          <div
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800"
+          >
+            <p class="text-sm text-text-muted dark:text-text-muted-dark">
+              No hay pedidos pendientes por ahora.
+            </p>
+          </div>
+          }
+          <div class="flex flex-col gap-3">
+            <div
+              *ngFor="let order of pendingOrders"
+              [routerLink]="['/order-detail', order.id]"
+              class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative overflow-hidden group cursor-pointer"
+            >
+              <div
+                class="absolute left-0 top-0 bottom-0 w-1.5 bg-orange-500"
+              ></div>
+              <div class="flex justify-between items-start mb-2 pl-2">
+                <div>
+                  <span
+                    class="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wide"
+                    >Pendiente</span
+                  >
+                  <h3
+                    class="text-lg font-bold text-text-main dark:text-text-main-dark"
+                  >
+                    {{ formatOrderCode(order.id) }}
+                  </h3>
+                </div>
+                <span
+                  class="text-xs font-medium text-text-muted dark:text-text-muted-dark bg-gray-100 dark:bg-white/5 px-2 py-1 rounded"
+                  >{{ getTimeAgoLabel(order.createdAt) }}</span
+                >
+              </div>
+              <div class="pl-2 flex justify-between items-end">
+                <div>
+                  <p
+                    class="text-sm font-semibold text-text-main dark:text-text-main-dark"
+                  >
+                    {{ order.customerName || 'Cliente' }}
+                  </p>
+                  <p
+                    class="text-xs text-text-muted dark:text-text-muted-dark mt-0.5"
+                  >
+                    {{ order.customerAddress || 'Sin dirección' }} • Total: {{
+                    formatMoney(order.totalAmount) }}
+                  </p>
+                </div>
+                <button
+                  class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition-transform active:scale-95"
+                >
+                  Aceptar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2
+              class="text-xl font-segoe font-black text-text-main dark:text-text-main-dark flex items-center gap-2"
+            >
+              En preparación
+              <span
+                class="bg-gray-200 dark:bg-gray-700 text-text-main dark:text-white text-xs font-bold px-2 py-0.5 rounded-full font-display"
+                >{{ preparingOrders.length }}</span
+              >
+            </h2>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div
+              *ngFor="let order of preparingOrders"
+              class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 relative overflow-hidden"
+            >
+              <div
+                class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"
+              ></div>
+              <div class="flex justify-between items-start mb-3 pl-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span
+                      class="material-symbols-outlined text-blue-500 text-lg"
+                      >skillet</span
+                    >
+                    <span
+                      class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wide"
+                      >{{ getPreparationLabel(order) }}</span
+                    >
+                  </div>
+                  <h3
+                    class="text-lg font-bold text-text-main dark:text-text-main-dark"
+                  >
+                    {{ formatOrderCode(order.id) }}
+                  </h3>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span
+                    class="text-xs font-medium text-text-muted dark:text-text-muted-dark"
+                    >Tiempo rest.</span
+                  >
+                  <span
+                    class="text-sm font-bold text-text-main dark:text-text-main-dark"
+                    >{{ getPreparationEta(order) }}</span
+                  >
+                </div>
+              </div>
+              <div
+                class="pl-2 border-t border-dashed border-gray-200 dark:border-gray-700 pt-3 flex justify-between items-center"
+              >
+                <div>
+                  <p
+                    class="text-sm font-semibold text-text-main dark:text-text-main-dark"
+                  >
+                    {{ getRiderLabel(order) }}
+                  </p>
+                  <p class="text-xs text-text-muted dark:text-text-muted-dark">
+                    {{ order.customerName || 'Pedido en preparación' }}
+                  </p>
+                </div>
+                <button
+                  [routerLink]="['/order-detail', order.id]"
+                  class="text-primary text-sm font-bold hover:underline"
+                >
+                  Ver detalles
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <nav
+        class="absolute bottom-0 w-full bg-surface-light dark:bg-surface-dark border-t border-gray-100 dark:border-white/5 px-6 py-3 pb-6 z-30"
+      >
+        <div class="flex items-center justify-between">
+          <a
+            [routerLink]="['/home-dashboard']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >home</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Inicio</span
+            >
+          </a>
+          <a
+            [routerLink]="['/orders-dashboard']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-primary dark:text-primary text-2xl fill-1"
+              >receipt_long</span
+            >
+            <span class="text-[10px] font-bold text-primary dark:text-primary"
+              >Pedidos</span
+            >
+          </a>
+          <div class="relative -top-6">
+            <button
+              [routerLink]="['/create-order']"
+              class="bg-primary hover:bg-primary-dark text-white rounded-full h-14 w-14 flex items-center justify-center shadow-lg shadow-primary/40 transform transition-transform active:scale-95"
+            >
+              <span class="material-symbols-outlined text-3xl">add</span>
+            </button>
+          </div>
+          <a
+            [routerLink]="['/order-history']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >history</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Historial</span
+            >
+          </a>
+          <a
+            [routerLink]="['/restaurant-profile']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >person</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Perfil</span
+            >
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,373 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display antialiased text-text-main dark:text-text-main-dark"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full max-w-md flex-col mx-auto bg-surface-light dark:bg-surface-dark shadow-2xl overflow-hidden"
+    >
+      <header
+        class="sticky top-0 z-20 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md px-6 pt-6 pb-2 border-b border-gray-100 dark:border-gray-800"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <h1
+            class="text-2xl font-segoe font-black text-text-main dark:text-text-main-dark tracking-tight"
+          >
+            Historial y Ganancias
+          </h1>
+          <button
+            class="p-2 rounded-full bg-gray-50 dark:bg-white/5 text-text-main dark:text-text-main-dark hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+          >
+            <span class="material-symbols-outlined">calendar_month</span>
+          </button>
+        </div>
+        <div
+          class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2"
+        >
+          <button
+            class="px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold whitespace-nowrap shadow-lg shadow-primary/20"
+          >
+            Hoy
+          </button>
+          <button
+            class="px-4 py-2 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-text-muted dark:text-text-muted-dark text-sm font-medium whitespace-nowrap hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
+          >
+            Esta semana
+          </button>
+          <button
+            class="px-4 py-2 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-text-muted dark:text-text-muted-dark text-sm font-medium whitespace-nowrap hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
+          >
+            Este mes
+          </button>
+          <button
+            class="px-4 py-2 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-text-muted dark:text-text-muted-dark text-sm font-medium whitespace-nowrap hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
+          >
+            Personalizado
+          </button>
+        </div>
+      </header>
+      <main
+        class="flex-1 overflow-y-auto pb-24 bg-background-light dark:bg-background-dark"
+      >
+        <div class="p-6 grid grid-cols-3 gap-3">
+          <div
+            class="flex flex-col items-center bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5"
+          >
+            <p
+              class="text-xs font-semibold text-text-muted dark:text-text-muted-dark mb-1"
+            >
+              Diario
+            </p>
+            <p
+              class="text-lg font-bold text-text-main dark:text-text-main-dark"
+            >
+              $ 850.000
+            </p>
+            <span
+              class="text-[10px] text-green-500 font-bold flex items-center mt-1"
+            >
+              <span class="material-symbols-outlined text-xs mr-0.5"
+                >trending_up</span
+              >
+              +12%
+            </span>
+          </div>
+          <div
+            class="flex flex-col items-center bg-primary text-white p-3 rounded-2xl shadow-lg shadow-primary/20 ring-2 ring-primary/20"
+          >
+            <p class="text-xs font-semibold opacity-90 mb-1">Semanal</p>
+            <p class="text-lg font-bold">$ 4.250.000</p>
+            <span
+              class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded text-white font-bold flex items-center mt-1"
+              >Actual</span
+            >
+          </div>
+          <div
+            class="flex flex-col items-center bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5"
+          >
+            <p
+              class="text-xs font-semibold text-text-muted dark:text-text-muted-dark mb-1"
+            >
+              Mensual
+            </p>
+            <p
+              class="text-lg font-bold text-text-main dark:text-text-main-dark"
+            >
+              $ 15.400.000
+            </p>
+            <span
+              class="text-[10px] text-text-muted dark:text-text-muted-dark font-medium flex items-center mt-1"
+              >Promedio</span
+            >
+          </div>
+        </div>
+        <div class="px-6 pb-2 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-text-main dark:text-text-main-dark">
+            Pedidos Recientes
+          </h2>
+          <div class="flex items-center text-sm text-primary font-semibold">
+            <span class="mr-1">Filtrar</span>
+            <span class="material-symbols-outlined text-lg">filter_list</span>
+          </div>
+        </div>
+        <div class="px-4 space-y-3">
+          <!-- Pedido #4821 -->
+          <div
+            [routerLink]="['/order-detail']"
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-3 cursor-pointer"
+          >
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div
+                  class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400"
+                >
+                  <span class="material-symbols-outlined">check</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-text-main dark:text-text-main-dark">
+                    Pedido #4821
+                  </h3>
+                  <p class="text-xs text-text-muted dark:text-text-muted-dark">
+                    Hoy, 14:30 PM
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p
+                  class="font-black text-lg text-text-main dark:text-text-main-dark"
+                >
+                  $ 320.000
+                </p>
+                <span
+                  class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 uppercase tracking-wide"
+                  >Completado</span
+                >
+              </div>
+            </div>
+            <div class="h-px w-full bg-gray-100 dark:bg-white/5"></div>
+            <div class="flex justify-between items-center text-xs">
+              <span
+                class="text-text-muted dark:text-text-muted-dark font-medium"
+                >Restaurante:
+                <span class="text-text-main dark:text-text-main-dark"
+                  >La Parrilla de Juan</span
+                ></span
+              >
+              <span class="text-primary font-semibold flex items-center"
+                >Ver detalles
+                <span class="material-symbols-outlined text-sm ml-1"
+                  >chevron_right</span
+                ></span
+              >
+            </div>
+          </div>
+          <!-- Pedido #4820 -->
+          <div
+            [routerLink]="['/order-detail']"
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-3 cursor-pointer"
+          >
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div
+                  class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400"
+                >
+                  <span class="material-symbols-outlined">check</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-text-main dark:text-text-main-dark">
+                    Pedido #4820
+                  </h3>
+                  <p class="text-xs text-text-muted dark:text-text-muted-dark">
+                    Hoy, 13:15 PM
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p
+                  class="font-black text-lg text-text-main dark:text-text-main-dark"
+                >
+                  $ 150.500
+                </p>
+                <span
+                  class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 uppercase tracking-wide"
+                  >Completado</span
+                >
+              </div>
+            </div>
+            <div class="h-px w-full bg-gray-100 dark:bg-white/5"></div>
+            <div class="flex justify-between items-center text-xs">
+              <span
+                class="text-text-muted dark:text-text-muted-dark font-medium"
+                >Restaurante:
+                <span class="text-text-main dark:text-text-main-dark"
+                  >Sushi Market Cali</span
+                ></span
+              >
+              <span class="text-primary font-semibold flex items-center"
+                >Ver detalles
+                <span class="material-symbols-outlined text-sm ml-1"
+                  >chevron_right</span
+                ></span
+              >
+            </div>
+          </div>
+          <!-- Pedido #4819 cancelado -->
+          <div
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-3 opacity-90"
+          >
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div
+                  class="h-10 w-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400"
+                >
+                  <span class="material-symbols-outlined">close</span>
+                </div>
+                <div>
+                  <h3
+                    class="font-bold text-text-main dark:text-text-main-dark line-through decoration-red-500/50"
+                  >
+                    Pedido #4819
+                  </h3>
+                  <p class="text-xs text-text-muted dark:text-text-muted-dark">
+                    Ayer, 20:45 PM
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p
+                  class="font-black text-lg text-text-muted dark:text-text-muted-dark"
+                >
+                  $ 0
+                </p>
+                <span
+                  class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 uppercase tracking-wide"
+                  >Cancelado</span
+                >
+              </div>
+            </div>
+            <div class="h-px w-full bg-gray-100 dark:bg-white/5"></div>
+            <div class="flex justify-between items-center text-xs">
+              <span
+                class="text-text-muted dark:text-text-muted-dark font-medium"
+                >Motivo:
+                <span class="text-red-500">Cliente no respondió</span></span
+              >
+            </div>
+          </div>
+          <!-- Pedido #4818 -->
+          <div
+            [routerLink]="['/order-detail']"
+            class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-3 cursor-pointer"
+          >
+            <div class="flex justify-between items-start">
+              <div class="flex items-center gap-3">
+                <div
+                  class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400"
+                >
+                  <span class="material-symbols-outlined">check</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-text-main dark:text-text-main-dark">
+                    Pedido #4818
+                  </h3>
+                  <p class="text-xs text-text-muted dark:text-text-muted-dark">
+                    Ayer, 19:20 PM
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p
+                  class="font-black text-lg text-text-main dark:text-text-main-dark"
+                >
+                  $ 450.000
+                </p>
+                <span
+                  class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 uppercase tracking-wide"
+                  >Completado</span
+                >
+              </div>
+            </div>
+            <div class="h-px w-full bg-gray-100 dark:bg-white/5"></div>
+            <div class="flex justify-between items-center text-xs">
+              <span
+                class="text-text-muted dark:text-text-muted-dark font-medium"
+                >Restaurante:
+                <span class="text-text-main dark:text-text-main-dark"
+                  >Hamburguesas del Oeste</span
+                ></span
+              >
+              <span class="text-primary font-semibold flex items-center"
+                >Ver detalles
+                <span class="material-symbols-outlined text-sm ml-1"
+                  >chevron_right</span
+                ></span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="h-8"></div>
+      </main>
+      <nav
+        class="absolute bottom-0 w-full bg-surface-light dark:bg-surface-dark border-t border-gray-100 dark:border-white/5 px-6 py-3 pb-6 z-30"
+      >
+        <div class="flex items-center justify-between">
+          <a
+            [routerLink]="['/home-dashboard']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >home</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Inicio</span
+            >
+          </a>
+          <a
+            [routerLink]="['/orders-dashboard']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >receipt_long</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Pedidos</span
+            >
+          </a>
+          <div class="relative -top-6">
+            <button
+              [routerLink]="['/create-order']"
+              class="bg-primary hover:bg-primary-dark text-white rounded-full h-14 w-14 flex items-center justify-center shadow-lg shadow-primary/40 transform transition-transform active:scale-95"
+            >
+              <span class="material-symbols-outlined text-3xl">add</span>
+            </button>
+          </div>
+          <a class="flex flex-col items-center gap-1 group">
+            <span
+              class="material-symbols-outlined text-primary dark:text-primary text-2xl fill-1"
+              >history</span
+            >
+            <span class="text-[10px] font-bold text-primary dark:text-primary"
+              >Historial</span
+            >
+          </a>
+          <a
+            [routerLink]="['/restaurant-profile']"
+            class="flex flex-col items-center gap-1 group"
+          >
+            <span
+              class="material-symbols-outlined text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors text-2xl"
+              >person</span
+            >
+            <span
+              class="text-[10px] font-semibold text-text-muted dark:text-text-muted-dark group-hover:text-primary transition-colors"
+              >Perfil</span
+            >
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</ion-content>
